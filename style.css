@@ -1,0 +1,37 @@
+body {
+    background-color: #1a1a2e; /* Dark background for contrast */
+    overflow: hidden; /* Hide particles that go off-screen */
+    margin: 0;
+    height: 100vh;
+}
+
+#particle-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to pass through */
+}
+
+.particle {
+    position: absolute;
+    background-color: #e94560; /* Particle color */
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-and-fade 5s forwards; /* Animation with a 5s duration */
+}
+
+@keyframes move-and-fade {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.5); /* Use CSS variables for movement */
+        opacity: 0;
+    }
+}
